@@ -14,12 +14,25 @@ pipeline {
         }
         stage('Checkout from SCM') {
             steps {
+                // Kept github credentials, but fixed branch to 'master' per your request
                 git branch: 'master', credentialsId: 'github', url: 'https://github.com/yohannesbaye/complete-prodcution-e2e-pipeline'
+            }
+        }
+        stage('Build Application') {
+            steps {
+                // Changed 'sh' to 'bat' for Windows compatibility
+                // Changed non-existent 'build' command to standard Maven 'package'
+                bat "mvn clean package -DskipTests"
+            }
+        }
+        stage('Test Application') {
+            steps {
+                // Changed 'sh' to 'bat' for Windows compatibility
+                bat "mvn test"
             }
         }
     }
 }
-
 
 
 // pipeline{
